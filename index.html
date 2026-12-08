@@ -2,67 +2,53 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <title>Bizaap | مدیریت هوشمند</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <title>واژه‌یار | یادگیری زبان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="../" aria-label="بازگشت به سایت فروشگاه"><span class="brand-mark">B</span><span><strong>Bizaap</strong><small>مدیریت هوشمند</small></span></a>
-      <span class="local-tag"><i></i> تحلیل محلی اطلاعات</span>
-    </header>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">و</span><div><strong>واژه‌یار</strong><small>یادگیری انگلیسی و ترکی</small></div></div>
+    <div class="top-actions">
+      <label class="file-button">بارگذاری فایل درس JSON<input id="lessonFile" type="file" accept=".json,application/json" hidden></label>
+      <button id="backupBtn" class="button button-primary">پشتیبان‌گیری</button>
+      <label class="file-button secondary">بازیابی پشتیبان<input id="restoreFile" type="file" accept=".json,application/json" hidden></label>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero panel">
-        <div class="hero-copy">
-          <span class="eyebrow">SMART STORE ANALYTICS</span>
-          <h1>مدیریت هوشمند = افزایش فروش</h1>
-          <div class="connect-actions">
-            <button id="connectBtn" class="btn btn-primary" type="button"><span>＋</span> اتصال پوشهٔ دیتابیس</button>
-            <button id="refreshBtn" class="btn btn-secondary" type="button" disabled>به‌روزرسانی تحلیل</button>
-          </div>
-          <p id="statusMessage" class="status-message" role="status">برای شروع، پوشه‌ای را انتخاب کن که فایل‌های biza-*.json داخل آن هستند.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core"><span>AI</span></div><i class="node node-one"></i><i class="node node-two"></i><i class="node node-three"></i></div>
-        <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+  <main class="layout">
+    <section class="content">
+      <div class="hero">
+        <div><span class="eyebrow">درس فعلی</span><h1 id="lessonTitle">کتاب</h1><p>روی هر کلمه بزن؛ معنی و تلفظ آن را ببین و بشنو.</p></div>
+        <div class="hero-orb" aria-hidden="true">Aa</div>
+      </div>
+      <div class="lesson-grid">
+        <article class="language-card english-card">
+          <div class="card-heading"><span class="lang-icon">EN</span><div><h2>متن انگلیسی</h2><small>English</small></div></div>
+          <div id="englishText" class="lesson-text" dir="ltr"></div>
+        </article>
+        <article class="language-card turkish-card">
+          <div class="card-heading"><span class="lang-icon tr">TR</span><div><h2>متن ترکی</h2><small>Türkçe</small></div></div>
+          <div id="turkishText" class="lesson-text" dir="ltr"></div>
+        </article>
+      </div>
+      <section class="vocab-section">
+        <div class="section-title"><div><span class="eyebrow">مرور درس</span><h2>فهرست واژگان</h2></div><span id="vocabCount" class="count-pill">۰ واژه</span></div>
+        <div id="vocabulary" class="vocab-columns"></div>
       </section>
+      <div class="cache-note"><span class="cache-dot"></span> معنی و راهنمای تلفظ واژه‌ها در حافظه مرورگر ذخیره می‌شوند.</div>
+    </section>
 
-      <section id="dashboard" class="dashboard" hidden>
-        <div class="section-heading"><div><span class="eyebrow">STORE OVERVIEW</span><h2>خلاصهٔ فروشگاه</h2></div><span id="dataDate" class="muted"></span></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon blue">↗</span><span class="stat-label">مجموع فروش ثبت‌شده</span><strong id="totalSales">—</strong><small id="invoiceCount">—</small></article>
-          <article class="stat-card"><span class="stat-icon green">٪</span><span class="stat-label">سود ناخالص محاسبه‌شده</span><strong id="totalProfit">—</strong><small id="profitMargin">بر اساس قیمت خرید ثبت‌شده در فاکتور</small></article>
-          <article class="stat-card"><span class="stat-icon violet">▦</span><span class="stat-label">کالاهای ثبت‌شده</span><strong id="productCount">—</strong><small id="stockUnits">—</small></article>
-          <article class="stat-card"><span class="stat-icon orange">◷</span><span class="stat-label">ارزش خرید موجودی فعلی</span><strong id="stockValue">—</strong><small>بر اساس قیمت خرید فعلی کالاها</small></article>
-        </div>
+    <aside class="saved-panel">
+      <div class="saved-heading"><div><span class="eyebrow">واژه‌های انتخابی</span><h2>فهرست ذخیره‌شده</h2></div><span id="savedCount" class="count-pill">۰</span></div>
+      <p class="saved-help">کلمه‌هایی که ذخیره می‌کنی، حتی بعد از بستن سایت باقی می‌مانند.</p>
+      <div id="savedList" class="saved-list"><div class="empty-state">هنوز کلمه‌ای ذخیره نکرده‌ای.</div></div>
+      <button id="clearSaved" class="clear-button">پاک کردن همه واژه‌های ذخیره‌شده</button>
+    </aside>
+  </main>
 
-        <div class="content-grid">
-          <section class="panel content-panel"><div class="panel-heading"><div><span class="eyebrow">RECOMMENDATIONS</span><h3>پیشنهادهای هوشمند</h3></div><span class="heading-icon">✦</span></div><div id="recommendations" class="recommendations"><p class="empty">برای دیدن پیشنهادها پوشه را وصل کن.</p></div></section>
-          <section class="panel content-panel"><div class="panel-heading"><div><span class="eyebrow">SALES PERFORMANCE</span><h3>فروش کالاها</h3></div></div><div id="topProducts" class="product-rankings"><p class="empty">هنوز اطلاعاتی بارگذاری نشده است.</p></div></section>
-        </div>
-
-        <section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">INVENTORY WATCH</span><h3>وضعیت کالاها</h3></div><span id="inventoryCount" class="count-chip">۰ کالا</span></div><div class="table-wrap"><table><thead><tr><th>نام کالا</th><th>موجودی</th><th>فروش ثبت‌شده</th><th>سود واحد</th><th>وضعیت</th></tr></thead><tbody id="inventoryRows"><tr><td colspan="5" class="empty">ابتدا پوشهٔ دیتابیس را متصل کن.</td></tr></tbody></table></div></section>
-
-        <section class="panel content-panel trend-section">
-          <div class="panel-heading"><div><span class="eyebrow">SALES TREND</span><h3>روند فروش</h3></div></div>
-          <div class="trend-controls">
-            <label>نوع نمودار<select id="trendMode"><option value="monthly">فروش روزانه در یک ماه</option><option value="annual">مقایسه ماهانه در یک سال</option></select></label>
-            <label>سال<select id="trendYear"></select></label>
-            <label id="trendMonthLabel">ماه<select id="trendMonth"></select></label>
-          </div>
-          <div id="trendSummary" class="trend-summary">پس از اتصال دیتابیس، فروش بازهٔ انتخابی نمایش داده می‌شود.</div>
-          <div id="trendPanel" class="trend-panel"><div class="trend-empty">بعد از اتصال پوشه، نمودار فروش نمایش داده می‌شود.</div></div>
-          <div class="weekday-heading"><div><span class="eyebrow">WEEKDAY PERFORMANCE</span><h3>فروش در روزهای هفته</h3></div></div>
-          <div id="weekdayPanel" class="weekday-panel"><div class="trend-empty">برای مقایسه روزهای هفته، دیتابیس را متصل کن.</div></div>
-        </section>
-      </section>
-
-      <section id="welcomeState" class="welcome-state"><div class="welcome-icon">▤</div><h2>اطلاعات فروشگاهت را بررسی کن</h2><p>برای شروع، پوشهٔ دیتابیس را انتخاب کن. این صفحه فایل‌های کالاها، فاکتورها و گردش انبار را می‌خواند و گزارش را در همین مرورگر می‌سازد.</p><div class="file-pills"><span>biza-products.json</span><span>biza-invoices.json</span><span>biza-stock-movements.json</span><span>biza-settings.json</span></div></section>
-      <footer><span>Bizaap · مدیریت هوشمند</span><span>اطلاعات فقط خوانده می‌شوند و به سرور ارسال نمی‌شوند.</span></footer>
-    </main>
-  </div>
-  <script src="script.js"></script>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
 </body>
 </html>
